@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita Hari Ini</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .headline-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .body-font {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .news-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-badge {
+            transition: background-color 0.2s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        .date-badge {
+            backdrop-filter: blur(8px);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full body-font">
+  <div id="news-app" class="w-full h-full overflow-auto"><!-- Header -->
+   <header class="w-full" id="header">
+    <div class="max-w-7xl mx-auto px-6 py-6">
+     <div class="flex items-center justify-between">
+      <div>
+       <h1 id="site-name" class="headline-font text-4xl font-black tracking-tight">BERITA NUSANTARA</h1>
+       <p class="text-sm mt-1 opacity-75" id="current-date">Minggu, 22 Desember 2024</p>
+      </div>
+      <div class="flex gap-6 text-sm font-medium"><a href="#" class="hover:opacity-75 transition-opacity">Berita Terkini</a> <a href="#" class="hover:opacity-75 transition-opacity">Politik</a> <a href="#" class="hover:opacity-75 transition-opacity">Ekonomi</a> <a href="#" class="hover:opacity-75 transition-opacity">Olahraga</a>
+      </div>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main class="w-full">
+    <div class="max-w-7xl mx-auto px-6 py-8"><!-- Featured News -->
+     <article id="featured-article" class="w-full rounded-2xl overflow-hidden shadow-2xl mb-12 animate-fade-in-up">
+      <div class="relative h-96" id="featured-background">
+       <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+       <div class="absolute bottom-0 left-0 right-0 p-8">
+        <div class="flex items-center gap-3 mb-4"><span id="featured-badge" class="px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full">🔥 Breaking News</span> <span class="text-xs opacity-75">2 jam yang lalu</span>
+        </div>
+        <h2 id="main-headline" class="headline-font text-5xl font-black leading-tight mb-4">Indonesia Raih Medali Emas di Kejuaraan Internasional</h2>
+        <p id="main-description" class="text-lg opacity-90 max-w-3xl">Tim nasional Indonesia berhasil menorehkan prestasi membanggakan dengan meraih medali emas pada kejuaraan tingkat internasional yang berlangsung di Jakarta.</p>
+       </div>
+      </div>
+     </article><!-- News Grid -->
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"><!-- News Card 1 -->
+      <article class="news-card rounded-xl overflow-hidden shadow-lg animate-fade-in-up stagger-2" id="news-card-1">
+       <div class="h-48 relative" id="news-bg-1">
+        <div class="absolute top-4 left-4"><span class="category-badge px-3 py-1 text-xs font-bold rounded-full">💼 Ekonomi</span>
+        </div>
+       </div>
+       <div class="p-6" id="news-content-1">
+        <h3 id="news-title-1" class="headline-font text-xl font-bold mb-2 leading-snug">Rupiah Menguat Terhadap Dolar AS</h3>
+        <p class="text-sm opacity-75 mb-3">Nilai tukar rupiah terhadap dolar Amerika Serikat menunjukkan penguatan yang signifikan pada perdagangan hari ini.</p>
+        <div class="flex items-center justify-between text-xs"><span class="opacity-60">4 jam lalu</span> <a href="#" class="font-semibold hover:opacity-75 transition-opacity">Baca Selengkapnya →</a>
+        </div>
+       </div>
+      </article><!-- News Card 2 -->
+      <article class="news-card rounded-xl overflow-hidden shadow-lg animate-fade-in-up stagger-3" id="news-card-2">
+       <div class="h-48 relative" id="news-bg-2">
+        <div class="absolute top-4 left-4"><span class="category-badge px-3 py-1 text-xs font-bold rounded-full">🌍 Lingkungan</span>
+        </div>
+       </div>
+       <div class="p-6" id="news-content-2">
+        <h3 id="news-title-2" class="headline-font text-xl font-bold mb-2 leading-snug">Program Penanaman Sejuta Pohon Dimulai</h3>
+        <p class="text-sm opacity-75 mb-3">Pemerintah meluncurkan program ambisius penanaman sejuta pohon untuk menjaga kelestarian lingkungan.</p>
+        <div class="flex items-center justify-between text-xs"><span class="opacity-60">6 jam lalu</span> <a href="#" class="font-semibold hover:opacity-75 transition-opacity">Baca Selengkapnya →</a>
+        </div>
+       </div>
+      </article><!-- News Card 3 -->
+      <article class="news-card rounded-xl overflow-hidden shadow-lg animate-fade-in-up stagger-4" id="news-card-3">
+       <div class="h-48 relative" id="news-bg-3">
+        <div class="absolute top-4 left-4"><span class="category-badge px-3 py-1 text-xs font-bold rounded-full">🎓 Pendidikan</span>
+        </div>
+       </div>
+       <div class="p-6" id="news-content-3">
+        <h3 id="news-title-3" class="headline-font text-xl font-bold mb-2 leading-snug">Universitas Indonesia Masuk 100 Besar Dunia</h3>
+        <p class="text-sm opacity-75 mb-3">Universitas Indonesia berhasil masuk dalam jajaran 100 universitas terbaik dunia versi QS World Rankings.</p>
+        <div class="flex items-center justify-between text-xs"><span class="opacity-60">8 jam lalu</span> <a href="#" class="font-semibold hover:opacity-75 transition-opacity">Baca Selengkapnya →</a>
+        </div>
+       </div>
+      </article>
+     </div>
+    </div>
+   </main><!-- Footer -->
+   <footer class="w-full border-t" id="footer">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+     <div class="text-center">
+      <p id="footer-text" class="text-sm opacity-75">© 2024 Berita Nusantara. Sumber berita terpercaya Indonesia.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+        const defaultConfig = {
+            background_color: '#0f172a',
+            surface_color: '#1e293b',
+            text_color: '#f8fafc',
+            primary_action: '#3b82f6',
+            secondary_action: '#64748b',
+            site_name: 'BERITA NUSANTARA',
+            main_headline: 'Indonesia Raih Medali Emas di Kejuaraan Internasional',
+            main_description: 'Tim nasional Indonesia berhasil menorehkan prestasi membanggakan dengan meraih medali emas pada kejuaraan tingkat internasional yang berlangsung di Jakarta.',
+            news_title_1: 'Rupiah Menguat Terhadap Dolar AS',
+            news_title_2: 'Program Penanaman Sejuta Pohon Dimulai',
+            news_title_3: 'Universitas Indonesia Masuk 100 Besar Dunia',
+            footer_text: '© 2024 Berita Nusantara. Sumber berita terpercaya Indonesia.',
+            font_family: 'Inter',
+            font_size: 16
+        };
+
+        async function onConfigChange(config) {
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryAction = config.primary_action || defaultConfig.primary_action;
+            const secondaryAction = config.secondary_action || defaultConfig.secondary_action;
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseSize = config.font_size || defaultConfig.font_size;
+            const baseFontStack = 'Inter, sans-serif';
+            const headlineFontStack = 'Playfair Display, serif';
+
+            // Apply background and text colors
+            document.body.style.backgroundColor = backgroundColor;
+            document.body.style.color = textColor;
+            document.getElementById('news-app').style.backgroundColor = backgroundColor;
+            document.getElementById('news-app').style.color = textColor;
+
+            // Header styling
+            const header = document.getElementById('header');
+            header.style.backgroundColor = surfaceColor;
+            header.style.color = textColor;
+            header.style.borderBottom = `1px solid ${secondaryAction}40`;
+
+            const siteName = document.getElementById('site-name');
+            siteName.textContent = config.site_name || defaultConfig.site_name;
+            siteName.style.color = textColor;
+            siteName.style.fontFamily = `${customFont}, ${headlineFontStack}`;
+            siteName.style.fontSize = `${baseSize * 2}px`;
+
+            const currentDate = document.getElementById('current-date');
+            currentDate.style.color = textColor;
+            currentDate.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            currentDate.style.fontSize = `${baseSize * 0.875}px`;
+
+            // Header links
+            const headerLinks = header.querySelectorAll('a');
+            headerLinks.forEach(link => {
+                link.style.color = textColor;
+                link.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                link.style.fontSize = `${baseSize * 0.875}px`;
+            });
+
+            // Featured article
+            const featuredArticle = document.getElementById('featured-article');
+            const featuredBg = document.getElementById('featured-background');
+            featuredBg.style.backgroundColor = surfaceColor;
+            
+            const featuredBadge = document.getElementById('featured-badge');
+            featuredBadge.style.backgroundColor = primaryAction;
+            featuredBadge.style.color = '#ffffff';
+            featuredBadge.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            featuredBadge.style.fontSize = `${baseSize * 0.75}px`;
+
+            const mainHeadline = document.getElementById('main-headline');
+            mainHeadline.textContent = config.main_headline || defaultConfig.main_headline;
+            mainHeadline.style.color = '#ffffff';
+            mainHeadline.style.fontFamily = `${customFont}, ${headlineFontStack}`;
+            mainHeadline.style.fontSize = `${baseSize * 3}px`;
+
+            const mainDescription = document.getElementById('main-description');
+            mainDescription.textContent = config.main_description || defaultConfig.main_description;
+            mainDescription.style.color = '#ffffff';
+            mainDescription.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            mainDescription.style.fontSize = `${baseSize * 1.125}px`;
+
+            // News cards
+            for (let i = 1; i <= 3; i++) {
+                const card = document.getElementById(`news-card-${i}`);
+                const cardBg = document.getElementById(`news-bg-${i}`);
+                const cardContent = document.getElementById(`news-content-${i}`);
+                
+                card.style.backgroundColor = surfaceColor;
+                cardBg.style.backgroundColor = secondaryAction;
+                cardContent.style.color = textColor;
+
+                const categoryBadge = cardBg.querySelector('.category-badge');
+                categoryBadge.style.backgroundColor = primaryAction;
+                categoryBadge.style.color = '#ffffff';
+                categoryBadge.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                categoryBadge.style.fontSize = `${baseSize * 0.75}px`;
+
+                const newsTitle = document.getElementById(`news-title-${i}`);
+                newsTitle.textContent = config[`news_title_${i}`] || defaultConfig[`news_title_${i}`];
+                newsTitle.style.color = textColor;
+                newsTitle.style.fontFamily = `${customFont}, ${headlineFontStack}`;
+                newsTitle.style.fontSize = `${baseSize * 1.25}px`;
+
+                const newsText = cardContent.querySelector('p');
+                newsText.style.color = textColor;
+                newsText.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                newsText.style.fontSize = `${baseSize * 0.875}px`;
+
+                const newsTime = cardContent.querySelector('.opacity-60');
+                newsTime.style.color = textColor;
+                newsTime.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                newsTime.style.fontSize = `${baseSize * 0.75}px`;
+
+                const readMore = cardContent.querySelector('a');
+                readMore.style.color = primaryAction;
+                readMore.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                readMore.style.fontSize = `${baseSize * 0.75}px`;
+            }
+
+            // Footer
+            const footer = document.getElementById('footer');
+            footer.style.backgroundColor = surfaceColor;
+            footer.style.borderTopColor = `${secondaryAction}40`;
+
+            const footerText = document.getElementById('footer-text');
+            footerText.textContent = config.footer_text || defaultConfig.footer_text;
+            footerText.style.color = textColor;
+            footerText.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            footerText.style.fontSize = `${baseSize * 0.875}px`;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            window.elementSdk.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.surface_color || defaultConfig.surface_color,
+                        set: (value) => {
+                            config.surface_color = value;
+                            window.elementSdk.setConfig({ surface_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            window.elementSdk.setConfig({ text_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.primary_action || defaultConfig.primary_action,
+                        set: (value) => {
+                            config.primary_action = value;
+                            window.elementSdk.setConfig({ primary_action: value });
+                        }
+                    },
+                    {
+                        get: () => config.secondary_action || defaultConfig.secondary_action,
+                        set: (value) => {
+                            config.secondary_action = value;
+                            window.elementSdk.setConfig({ secondary_action: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        config.font_family = value;
+                        window.elementSdk.setConfig({ font_family: value });
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (value) => {
+                        config.font_size = value;
+                        window.elementSdk.setConfig({ font_size: value });
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ['site_name', config.site_name || defaultConfig.site_name],
+                ['main_headline', config.main_headline || defaultConfig.main_headline],
+                ['main_description', config.main_description || defaultConfig.main_description],
+                ['news_title_1', config.news_title_1 || defaultConfig.news_title_1],
+                ['news_title_2', config.news_title_2 || defaultConfig.news_title_2],
+                ['news_title_3', config.news_title_3 || defaultConfig.news_title_3],
+                ['footer_text', config.footer_text || defaultConfig.footer_text]
+            ]);
+        }
+
+        // Update date on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = today.toLocaleDateString('id-ID', options);
+            document.getElementById('current-date').textContent = formattedDate;
+        });
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bdc658c20e95fed',t:'MTc2ODM4NTk4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
